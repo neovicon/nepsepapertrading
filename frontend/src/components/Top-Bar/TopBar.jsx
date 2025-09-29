@@ -1,9 +1,14 @@
-import { useState } from "react";
+import { useContext } from "react";
+import { ThemeContext } from "../ThemeContext";
 
 function TopBar() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+
   return (
     <div className="top-bar">
-        <h1>Top Bar</h1>
+      <button onClick={toggleTheme}>
+        Toggle Theme (Current: {theme})
+      </button>
     </div>
   );
 }
